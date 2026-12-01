@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * JkPublishPages - test: GetPublishingCodeTest
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
+ */
+
 declare(strict_types=1);
 
 namespace JkPublishPages\Tests\Unit;

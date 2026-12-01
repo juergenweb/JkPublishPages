@@ -9,8 +9,9 @@
  * The status changes are executed by a cron job, which uses LazyCron (triggered by page views).
  *
  * @author Jürgen Kern
- * @copyright Copyright © 2023
+ * @copyright Copyright (c) 2023 juergenweb
  * @license MIT
+ * SPDX-License-Identifier: MIT
  * @see https://github.com/juergenweb/JkPublishPages
  * @see https://processwire.com
  */

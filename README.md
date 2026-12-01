@@ -159,3 +159,9 @@ Please note: This module needs LazyCron to be installed. If you want to install 
 
 Go to the module configuration and check the checkbox for uninstallation. All fields of this module will be removed from 
 every template and will be deleted from the database afterwards.
+
+## License
+
+This module is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Copyright (c) 2023 juergenweb

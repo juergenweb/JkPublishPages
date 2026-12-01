@@ -1,4 +1,9 @@
-/* JkPublishPages - all selectors are namespaced with "jkpp-", because this file is loaded on every admin page */
+/*
+ * JkPublishPages - all selectors are namespaced with "jkpp-", because this file is loaded on every admin page
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
+ */
 
 .jkpp-toggle-link {
     display: inline-block;

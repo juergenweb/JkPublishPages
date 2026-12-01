@@ -1,6 +1,9 @@
 /**
  * Tests for JkPublishPages.js (Node test runner + jsdom)
  * Run: npm install && npm test
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
  */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,5 +1,12 @@
 <?php
 
+/**
+ * JkPublishPages - rules class (decision logic without ProcessWire)
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
+ */
+
 declare(strict_types=1);
 
 namespace ProcessWire;

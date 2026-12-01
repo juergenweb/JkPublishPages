@@ -1,6 +1,7 @@
 {
     "name": "jkpublishpages-js-tests",
     "private": true,
+    "license": "MIT",
     "description": "JavaScript tests of the ProcessWire module JkPublishPages",
     "scripts": {
         "test": "node --test tests/js/JkPublishPages.test.mjs"

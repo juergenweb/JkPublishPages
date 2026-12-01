@@ -6,6 +6,9 @@
  * other scripts. The script does not overwrite window.onload - it registers its own event listener instead.
  *
  * Toggle link in the module configuration: checks or unchecks all template checkboxes at once.
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
  */
 
 /*jshint esversion: 6 */

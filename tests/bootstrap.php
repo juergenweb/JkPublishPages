@@ -5,6 +5,9 @@
  *
  * Loads the Composer autoloader (PHPUnit, test classes) and the rules class directly, so the tests do not
  * depend on a regenerated Composer classmap.
+ *
+ * Copyright (c) 2023 juergenweb
+ * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
