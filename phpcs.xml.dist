@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  JkPublishPages - PHP_CodeSniffer configuration (PSR-12)
+
+  Copyright (c) 2023 juergenweb
+  SPDX-License-Identifier: MIT
+-->
+<ruleset name="JkPublishPages">
+    <description>PSR-12 coding style of JkPublishPages</description>
+
+    <file>JkPublishPages.module</file>
+    <file>JkPublishPagesRules.php</file>
+    <file>JkPublishPages.test.php</file>
+    <file>tests</file>
+
+    <arg name="extensions" value="php,module/php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <!-- line length warnings (translatable strings must not be split) do not fail the check -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+
+    <rule ref="PSR12"/>
+</ruleset>

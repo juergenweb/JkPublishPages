@@ -107,9 +107,8 @@ abstract class IntegrationTestCase extends TestCase
             return;
         }
 
-        // some values ProcessWire expects, which are not set on the command line
-        $_SERVER['HTTP_HOST'] = $_SERVER['HTTP_HOST'] ?? 'localhost';
-        $_SERVER['REQUEST_URI'] = $_SERVER['REQUEST_URI'] ?? '/';
+        // no $_SERVER['HTTP_HOST'] here: ProcessWire runs in CLI mode then. With a HTTP_HOST, a module refresh
+        // would store the path of PHPUnit as root URL for command line scripts (cache "system.config.cli").
 
         ob_start();
         try {

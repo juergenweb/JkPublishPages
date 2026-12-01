@@ -1,5 +1,7 @@
 # JkPublishPages - ProcessWire module to publish/unpublish, delete/trash or move pages depending on dates and times
 
+[![Tests](https://github.com/juergenweb/JkPublishPages/actions/workflows/tests.yml/badge.svg)](https://github.com/juergenweb/JkPublishPages/actions/workflows/tests.yml)
+
 This module is intended to schedule pages depending on publishing date and times.
 You can determine when a page is published or unpublished by setting start and/or end date and time.
 After the publication end date has been reached, you can decide what should happen with this page.

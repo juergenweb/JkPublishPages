@@ -227,3 +227,17 @@ This version contains a large number of bug fixes, security fixes and improvemen
 - **Unit tests** for the decision logic and the schedule plan: "composer install" and "composer test" (PHP 8.1+ for PHPUnit 10/11).
 - **Integration tests** against the ProcessWire installation the module is installed in: "composer test:integration". They create their own test template, test pages, a test role and a test user and remove everything afterwards. The cron job itself is never executed (it would process all pages of the site). The tests cover publishing, unpublishing, trash, move and delete, hidden pages, the cron job running as guest, the permission checks, the date validation in the page editor, the schedule plan and the log. Another installation can be used via the environment variable JKPP_PW_INDEX.
 - **JavaScript tests** (Node test runner and jsdom): "npm install" and "npm test".
+
+## [Unreleased]
+
+### License information
+
+- The license (MIT, "Copyright (c) 2023 juergenweb") is stated in every source file as an SPDX header, in composer.json, package.json and in the README.
+
+### Tests
+
+- **WireTest** (JkPublishPages.test.php) for the WireTests module of ProcessWire 3.0.267+: checks the installation, the fields, the hooks, the language files, the installed translations, the upgrade from version 1.3.15 and that the files of the tests folder are not accessible via HTTP. Run it with "php index.php test JkPublishPages" in the root folder of ProcessWire or in the admin (Setup > Tests).
+- **tests/.htaccess** denies HTTP access to the tests folder.
+- **GitHub Actions** (.github/workflows/tests.yml): on every push and pull request the PSR-12 coding style, the unit tests (PHP 8.1 - 8.5), the JavaScript tests (Node 20 and 22), the integration tests and the WireTest are run. The integration tests run with PHP 8.3 and 8.5 against a fresh ProcessWire installation (master with the default admin language and dev with German as admin language), which is created by tests/ci/install-processwire.php.
+- **PHP_CodeSniffer** configuration (phpcs.xml.dist) and the Composer scripts "composer lint" and "composer lint:fix".
+- The integration tests no longer set $_SERVER['HTTP_HOST']. With it, a module refresh during the tests stored the path of PHPUnit as root URL for command line scripts (cache "system.config.cli").

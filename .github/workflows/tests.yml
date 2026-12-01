@@ -1,0 +1,161 @@
+# JkPublishPages - tests
+#
+# - lint:        PSR-12 coding style (PHP_CodeSniffer)
+# - unit:        PHPUnit unit tests on all supported PHP versions
+# - js:          JavaScript tests (node:test + jsdom)
+# - integration: PHPUnit integration tests and the WireTest against a fresh ProcessWire installation
+#
+# Copyright (c) 2023 juergenweb
+# SPDX-License-Identifier: MIT
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: PSR-12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: PHP_CodeSniffer
+        run: vendor/bin/phpcs --report-width=120
+
+  unit:
+    name: Unit tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer
+
+      - name: Syntax check
+        run: |
+          for file in JkPublishPages.module JkPublishPagesRules.php JkPublishPages.test.php; do
+            php -l "$file"
+          done
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: PHPUnit
+        run: vendor/bin/phpunit --testsuite Unit
+
+  js:
+    name: JavaScript tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: node --test
+        run: npm test
+
+  integration:
+    name: Integration (ProcessWire ${{ matrix.processwire }}, PHP ${{ matrix.php }}, admin language ${{ matrix.language }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.5']
+        processwire: [master, dev]
+        include:
+          # stable version, default admin language
+          - processwire: master
+            language: default
+          # development version (with the WireTests module), German admin language
+          - processwire: dev
+            language: de
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: processwire
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_NAME: processwire
+      DB_USER: root
+      DB_PASS: root
+      PW_ROOT: ${{ github.workspace }}/processwire
+      MODULE_DIR: ${{ github.workspace }}/processwire/site/modules/JkPublishPages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql, gd, mbstring, intl, zip
+          coverage: none
+          tools: composer
+
+      - name: Download ProcessWire (${{ matrix.processwire }})
+        run: git clone --depth 1 --branch ${{ matrix.processwire }} https://github.com/processwire/processwire.git "$PW_ROOT"
+
+      - name: Install ProcessWire and the module
+        run: php module/tests/ci/install-processwire.php "$PW_ROOT" ${{ matrix.language }}
+
+      - name: Install dependencies
+        working-directory: ${{ env.MODULE_DIR }}
+        run: composer install --no-interaction --no-progress
+
+      - name: PHPUnit integration tests
+        working-directory: ${{ env.MODULE_DIR }}
+        run: vendor/bin/phpunit --testsuite Integration --fail-on-skipped
+
+      - name: WireTest
+        working-directory: ${{ env.PW_ROOT }}
+        run: |
+          if [ -z "$(find wire/modules -type d -name WireTests)" ]; then
+            echo "WireTests is not available in ProcessWire ${{ matrix.processwire }}, skipped"
+            exit 0
+          fi
+          php index.php test JkPublishPages

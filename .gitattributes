@@ -8,6 +8,11 @@
 /package.json export-ignore
 /package-lock.json export-ignore
 /node_modules export-ignore
+/JkPublishPages.test.php export-ignore
+/phpcs.xml.dist export-ignore
+
+# GitHub Actions
+/.github export-ignore
 
 # Images (only used in the README on GitHub)
 /images export-ignore
