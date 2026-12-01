@@ -36,7 +36,7 @@ namespace ProcessWire;
  *
  * The class name is prescribed by WireTests ("WireTest_" + name of the module), so it cannot be in PascalCase.
  */
-// phpcs:ignore Squiz.Classes.ValidClassName.NotPascalCase
+// phpcs:ignore Squiz.Classes.ValidClassName
 class WireTest_JkPublishPages extends WireTest
 {
     /**
