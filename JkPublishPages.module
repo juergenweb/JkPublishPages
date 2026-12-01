@@ -99,7 +99,7 @@ class JkPublishPages extends WireData implements Module, ConfigurableModule
             'summary' => 'Publish and unpublish pages depending on dates and times using LazyCron.',
             'author' => 'Jürgen Kern',
             'href' => 'https://github.com/juergenweb/JkPublishPages',
-            'version' => '1.3.17',
+            'version' => '1.3.18',
             'singular' => true,
             'autoload' => true,
             'requires' => [

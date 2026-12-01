@@ -228,7 +228,7 @@ This version contains a large number of bug fixes, security fixes and improvemen
 - **Integration tests** against the ProcessWire installation the module is installed in: "composer test:integration". They create their own test template, test pages, a test role and a test user and remove everything afterwards. The cron job itself is never executed (it would process all pages of the site). The tests cover publishing, unpublishing, trash, move and delete, hidden pages, the cron job running as guest, the permission checks, the date validation in the page editor, the schedule plan and the log. Another installation can be used via the environment variable JKPP_PW_INDEX.
 - **JavaScript tests** (Node test runner and jsdom): "npm install" and "npm test".
 
-## [Unreleased]
+## [1.3.18] 2026-12-01
 
 ### License information
 
